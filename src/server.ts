@@ -6,11 +6,9 @@ const port = envConfig.port;
 
 const main = async () => {
 	try {
-        // ----connecting db
-        await db.connect()
-        console.log("database connected");
-        
-
+		// ----connecting db
+		await db.connect();
+		console.log("database connected");
 
 		// ----running server
 		app.listen(port, () => {
@@ -18,7 +16,7 @@ const main = async () => {
 		});
 	} catch (error) {
 		console.error("Error starting the server:", error);
-        await db.close()
+		await db.close();
 		process.exit(1);
 	}
 };
